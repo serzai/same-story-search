@@ -1,0 +1,13 @@
+{
+  "method": "faiss",
+  "documents": 518245,
+  "queries": 1000,
+  "catalog_sha256": "0c33773b21d9cb22654625223bb7a6420080bd75d2b66897d5feeca558186ebf",
+  "depth": 100,
+  "setup_seconds": 5.606489083002089,
+  "p50_ms": 41.0173330019461,
+  "p95_ms": 85.20149999967535,
+  "qps": 18.32409015324331,
+  "peak_rss_bytes": 1673183232,
+  "platform": "macOS-26.7.3-arm64-arm-64bit"
+}

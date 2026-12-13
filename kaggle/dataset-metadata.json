@@ -1,0 +1,12 @@
+{
+  "id": "serzai/same-story-search-iteration-0",
+  "title": "Same Story Search Iteration 0",
+  "licenses": [
+    {
+      "name": "other"
+    }
+  ],
+  "description": "SameStory is a fixed, non-commercial coursework benchmark for searching by plot across movie genres. It includes 518,245 movies, 1,000 query movies and 21,750 positive query–movie pairs. The release cutoff is 2026-12-13. The sampling seed is 20260605.\n\n### How to use the files\n\n- **catalog.parquet** contains one row per TMDB ID in ascending order. Index only the overview for the baseline. Keep genres and keywords out of the retrieval input. The optional plot column is available for 75,639 movies.\n- **queries.csv** provides the query_id and the source movie overview. Exclude the source movie from the results before selecting the top k.\n- **qrels.csv** contains query_id, id and grade. Join by both IDs. Grades 1 and 2 use hidden keywords and disjoint genres. These are heuristic labels. An absent pair may still be relevant.\n- **manifest.json** contains the SHA-256 digests of the three data files. **SOURCES.md** records attribution and the selection rules at the time the original private snapshot was built. The files are unchanged in this public release.\n\n### Sources and terms\n\n[TMDB Movies Dataset](https://www.kaggle.com/datasets/asaniczka/tmdb-movies-dataset-2023-930k-movies) by asaniczka, version 1120, ODC-By. Data provided by [TMDB](https://www.themoviedb.org/). This product uses the TMDB API but is not endorsed or certified by TMDB.\n\n[MoviePlotEmbeddingsDataset](https://huggingface.co/datasets/NiklasAbraham/MoviePlotEmbeddingsDataset/tree/3300dbea0b3c5891c48eb7c468116c1062ccb8a9) by Ansel Cheung, Alessio Villa, Bartol Markovinović, Martín López de Ipiña and Niklas Abraham, CC BY-NC 4.0. Plots are by Wikipedia contributors. See wikipedia_link for the article and its revision history. The upstream terms apply to each source.",
+  "subtitle": "518,245 movies, 1,000 plot queries and 21,750 automatically labeled pairs",
+  "isPrivate": false
+}

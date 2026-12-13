@@ -1,0 +1,13 @@
+{
+  "method": "rrf",
+  "documents": 518245,
+  "queries": 1000,
+  "catalog_sha256": "0c33773b21d9cb22654625223bb7a6420080bd75d2b66897d5feeca558186ebf",
+  "depth": 100,
+  "setup_seconds": 0.1766815000155475,
+  "p50_ms": 74.03366648941301,
+  "p95_ms": 5871.006962507089,
+  "qps": 0.7213083986506731,
+  "peak_rss_bytes": 1808318464,
+  "platform": "macOS-26.7.3-arm64-arm-64bit"
+}

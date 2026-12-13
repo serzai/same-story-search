@@ -1,0 +1,13 @@
+{
+  "id": "serzai/same-story-e5-base-iteration-0",
+  "title": "Same Story E5 Base Iteration 0",
+  "code_file": "encode.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "serzai/same-story-search-iteration-0"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "seed": 20260605,
+  "documents": 518245,
+  "queries": 1000,
+  "positive_pairs": 21750,
+  "sha256": {
+    "catalog.parquet": "0c33773b21d9cb22654625223bb7a6420080bd75d2b66897d5feeca558186ebf",
+    "queries.csv": "3f6fac1768b4b015a2cb70df87c8d98d4d803852afefd805e5c3945325779656",
+    "qrels.csv": "0e70f1c708e259e98191a407ac5ba29755ff1fa21b1d8092669eb76fd2de9172"
+  }
+}

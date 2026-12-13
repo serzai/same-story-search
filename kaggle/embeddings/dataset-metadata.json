@@ -1,0 +1,12 @@
+{
+  "id": "serzai/same-story-e5-embeddings",
+  "title": "Same Story E5 Embeddings",
+  "subtitle": "FP32 vectors for 518,245 movies and 1,000 queries from SameStory iteration 0",
+  "licenses": [
+    {
+      "name": "other"
+    }
+  ],
+  "isPrivate": false,
+  "description": "Use these embeddings for SameStory iteration 1 without repeating GPU inference. Pair them with version 1 of the [SameStory movie catalog and query set](https://www.kaggle.com/datasets/serzai/same-story-search-iteration-0/versions/1).\n\n### Files and row alignment\n\n- `vectors.npy` contains 518,245 × 768 document vectors in float32. `ids.npy` contains the corresponding TMDB IDs in the row order of catalog.parquet.\n- `queries.npy` contains 1,000 × 768 query vectors in float32. `query_ids.npy` contains the corresponding source movie IDs in the row order of queries.csv. Exclude the source movie from each result list.\n- `encoding.json` records the checkpoint, source manifest SHA-256, runtime and hardware.\n- `SHA256SUMS.txt` lists the SHA-256 digests of the five files. Run `shasum -a 256 -c SHA256SUMS.txt` in the extracted directory.\n\n### Representation\n\n[Intfloat multilingual E5 base](https://huggingface.co/intfloat/multilingual-e5-base/tree/d128750597153bb5987e10b1c3493a34e5a4502a) encoded only the overview, with the passage prefix for movies and the query prefix for search inputs. Tokenization used a maximum of 512 tokens. The vectors use masked mean pooling followed by L2 normalization. Scores can be computed with a dot product.\n\nUse `np.load(\"vectors.npy\", mmap_mode=\"r\")` to open the document matrix without an extra copy. Preserve the row order when transforming the vectors.\n\n### Sources\n\nGenerated from the [TMDB Movies Dataset](https://www.kaggle.com/datasets/asaniczka/tmdb-movies-dataset-2023-930k-movies) by asaniczka, version 1120, via the linked SameStory corpus. Data provided by [TMDB](https://www.themoviedb.org/). This product uses the TMDB API but is not endorsed or certified by TMDB. The original source terms apply. Intended for non-commercial coursework."
+}
