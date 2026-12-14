@@ -167,3 +167,44 @@ MoviePlotEmbeddingsDataset. После перехода на Google Python Style
 - Напарнику доступны запросы, qrels и формат выдачи для подключения его метрик.
   Качество по экспертным запросам пока не оценивалось. Следующую итерацию начинай
   по поручению пользователя и снова обнови этот файл перед передачей.
+
+### Обновление после итерации 1 (14.12.2026)
+
+Выполнена итерация 1 и реализован общий модуль метрик на Apple M1 Pro (16 ГБ RAM,
+Python 3.11.14, 1 поток CPU, `seed=20260605`). Файлы итерации 0 (`samestory/{catalog,dataset,encode,retrieval,run,search,validation,verify}.py` и исходные `reports/*.json`) не изменялись.
+
+- **Добавленные модули и тесты:**
+  - `samestory/metrics.py` (`tests/test_metrics.py`) — ручные `nDCG@10`, `MRR@10`, `MAP@K`,
+    `Recall@K`, `ANN Recall@K`, парный Wilcoxon (`zero_method="wilcox"`, 95% bootstrap CI,
+    rank-biserial $r$, Holm–Bonferroni).
+  - `samestory/analysis.py` (`tests/test_analysis.py`) — нормы, координаты, косинусы,
+    анизотропия, полная ковариация PCA по 518 245 векторам, стратифицированный UMAP (10k).
+  - `samestory/compression.py` (`tests/test_compression.py`) — `PCAProjector` (на документах,
+    с ре-нормировкой L2), `ChunkedFloat16Index`, `ScalarQuantizer8` + `SQ8Index`.
+  - `samestory/quantization.py` (`tests/test_quantization.py`) — экспорт `multilingual-e5-base`
+    (ревизия `d128750597153bb5987e10b1c3493a34e5a4502a`) в ONNX FP32/INT8 и CPU-бенчмарк `batch_size=1`.
+  - `samestory/iteration1.py` — воспроизводимый CLI:
+    `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python -m samestory.iteration1 all`
+    (или отдельные этапы: `baseline`, `analysis`, `compression`, `quantization`, `plots`).
+- **Подтверждённые отчёты и графики (в `reports/`):**
+  - `reports/baseline_metrics.json`, `reports/analysis.json`, `reports/compression.json`,
+    `reports/compression_table.csv`, `reports/quantization.json`, `reports/iteration1.md`,
+    8 графиков в `reports/plots/*.png`.
+- **Локальные артефакты для итерации 2 (в `outputs/iteration1/`, вне Git):**
+  - `outputs/iteration1/artifacts/pca_384.npz` (срез `:256` даёт рекомендованное представление
+    `pca_256_fp32`), `sq8_768.npz`, `sq8_pca256.npz`;
+  - `outputs/iteration1/compressed/*.npy` (включая `pca_256_fp32.npy`, 531 МБ);
+  - `outputs/iteration1/models/e5_fp32.onnx` (1.11 ГБ) и `e5_int8.onnx` (855 МБ);
+  - `outputs/iteration1/per_query/*.csv` (позапросные метрики всех конфигураций).
+- **Ключевые выводы для передачи в итерацию 2:**
+  - Для ANN-индексов итерации 2 рекомендуется **`pca_256_fp32`** (3× сжатие, 531 МБ, 3.4×
+    ускорение точного поиска до `p50=15.73` мс, нет значимой потери `nDCG@10` vs B1,
+    $p_{\text{Holm}}=1.0$, декоррелированные компоненты для PQ). Высокоточная альтернатива
+    для `FAISS IndexScalarQuantizer` — `sq8_768_int8` (398 МБ, 98.12% совпадения top-10 с B1).
+  - Для CPU-инференса на Apple Silicon быстрее и экономнее `pytorch_fp32` (`56.45` мс, 1.51 ГБ RSS,
+    использует Accelerate/AMX); `onnx_int8` (`59.45` мс, 855 МБ) ускоряет ONNX в 2.9× относительно
+    `onnx_fp32` (`173.12` мс) и снимает конфликт `libomp` при работе в одном процессе с FAISS.
+  - **Осталось сделать в следующих этапах:** собственный IVF/IVF-PQ и сравнение с FAISS
+    (`IVF-Flat`, `IVF-PQ+rerank`, `HNSW`, `SQ8`), кросс-жанровый штраф $-\lambda J(G_q, G_d)$,
+    Cross-Encoder rerank, ручная слепая экспертная разметка 40–50 запросов, Web UI и финальный `README.md`.
+  - Сохрани правило обновления `AGENTS.md` и `PROJECT.md` после каждой следующей итерации.

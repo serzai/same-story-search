@@ -6,3 +6,10 @@ torch==2.8.0
 transformers==4.57.3
 tokenizers==0.22.1
 sentencepiece==0.2.1
+scipy==1.17.1
+scikit-learn==1.9.1
+umap-learn==0.6.0
+matplotlib==3.11.2
+onnx==1.23.2
+onnxruntime==1.32.0
+onnxscript==0.7.2
