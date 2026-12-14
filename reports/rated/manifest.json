@@ -1,0 +1,22 @@
+{
+  "seed": 20260605,
+  "documents": 112125,
+  "queries": 1000,
+  "positive_pairs": 9124,
+  "sha256": {
+    "catalog.parquet": "850881c12d736016e6b437d8b9686249f3b9a2b3b04ae8217b9364d930de3a32",
+    "queries.csv": "08f884531e95b9a7d65e42a71022958b597d37c7901cca882537c13a837f7567",
+    "qrels.csv": "e85e4a62d6cc607ace0a261d0044a68b294ad91e3339d7550953bf069b2bea2f",
+    "names.parquet": "b66fc8b5d5325e15778f6b5d9123b3cc1a60a6821ed60f827ec65f2ee1e88e6e"
+  },
+  "version": "rated-1",
+  "min_votes": 5,
+  "max_df": 224,
+  "rare_df": 11,
+  "plot_sources": {
+    "tmdb": 60808,
+    "wikipedia": 48486,
+    "cmu": 2831
+  },
+  "russian_titles": 34277
+}

@@ -1,0 +1,7 @@
+*
+!requirements.txt
+!samestory/
+!samestory/*.py
+!web/
+!web/**
+samestory/__pycache__/

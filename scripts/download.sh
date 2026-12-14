@@ -14,6 +14,7 @@ for file in catalog.parquet manifest.json queries.csv qrels.csv; do
     fi
 done
 cmp reports/manifest.json data/manifest.json
+if [ "${1:-}" = --catalog-only ]; then exit 0; fi
 
 # Individual files are available even while Kaggle prepares the full archive.
 for file in encoding.json ids.npy query_ids.npy queries.npy vectors.npy; do

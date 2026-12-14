@@ -1,0 +1,13 @@
+{
+  "method": "numpy",
+  "documents": 112125,
+  "queries": 1000,
+  "catalog_sha256": "850881c12d736016e6b437d8b9686249f3b9a2b3b04ae8217b9364d930de3a32",
+  "depth": 100,
+  "setup_seconds": 0.0067895419779233634,
+  "p50_ms": 10.910354496445507,
+  "p95_ms": 12.37468155741226,
+  "qps": 89.82288255151506,
+  "peak_rss_bytes": 482721792,
+  "platform": "macOS-26.7.3-arm64-arm-64bit"
+}

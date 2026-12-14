@@ -770,6 +770,7 @@ def run_plots(reports: pathlib.Path = dataset.REPORTS) -> list[str]:
     import matplotlib.pyplot as plt  # pylint: disable=import-outside-toplevel
 
     PLOTS_DIR.mkdir(parents=True, exist_ok=True)
+    count = len(np.load(run.OUTPUT / "ids.npy", mmap_mode="r"))
     saved = []
 
     # 1. PCA cumulative explained variance.
@@ -791,7 +792,9 @@ def run_plots(reports: pathlib.Path = dataset.REPORTS) -> list[str]:
         )
     ax.set_xlabel("Number of PCA components")
     ax.set_ylabel("Cumulative explained variance (%)")
-    ax.set_title("PCA Cumulative Explained Variance (518,245 E5 Movie Vectors)")
+    ax.set_title(
+        f"PCA Cumulative Explained Variance ({count:,} E5 Movie Vectors)"
+    )
     ax.grid(alpha=0.25)
     fig.tight_layout()
     p = PLOTS_DIR / "pca_explained_variance.png"
@@ -922,7 +925,7 @@ def run_plots(reports: pathlib.Path = dataset.REPORTS) -> list[str]:
     ax.set_xlim(50, 1730)
     ax.set_xlabel("Vector storage on disk (MB)")
     ax.set_ylabel("nDCG@10")
-    ax.set_title("Quality vs Storage Footprint (518,245 Documents)")
+    ax.set_title(f"Quality vs Storage Footprint ({count:,} Documents)")
     ax.grid(alpha=0.25)
     fig.tight_layout()
     p = PLOTS_DIR / "ndcg_vs_memory.png"

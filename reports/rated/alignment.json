@@ -1,0 +1,65 @@
+{
+  "fit_before_dev": 14072,
+  "fit_final": 15096,
+  "dev_size": 1024,
+  "test_size": 1024,
+  "dev": [
+    {
+      "target": "english",
+      "penalty": 1,
+      "hits": 691
+    },
+    {
+      "target": "english",
+      "penalty": 4,
+      "hits": 694
+    },
+    {
+      "target": "english",
+      "penalty": 16,
+      "hits": 703
+    },
+    {
+      "target": "english",
+      "penalty": 64,
+      "hits": 728
+    },
+    {
+      "target": "english",
+      "penalty": 256,
+      "hits": 734
+    },
+    {
+      "target": "passage",
+      "penalty": 1,
+      "hits": 777
+    },
+    {
+      "target": "passage",
+      "penalty": 4,
+      "hits": 790
+    },
+    {
+      "target": "passage",
+      "penalty": 16,
+      "hits": 803
+    },
+    {
+      "target": "passage",
+      "penalty": 64,
+      "hits": 812
+    },
+    {
+      "target": "passage",
+      "penalty": 256,
+      "hits": 810
+    }
+  ],
+  "selected": {
+    "target": "passage",
+    "penalty": 64,
+    "hits": 812
+  },
+  "raw_hits": 733,
+  "adapted_hits": 808
+}

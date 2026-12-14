@@ -1,0 +1,13 @@
+{
+  "method": "bm25",
+  "documents": 112125,
+  "queries": 1000,
+  "catalog_sha256": "850881c12d736016e6b437d8b9686249f3b9a2b3b04ae8217b9364d930de3a32",
+  "depth": 100,
+  "setup_seconds": 4.389972250035498,
+  "p50_ms": 3.7863749894313514,
+  "p95_ms": 6.364616673090494,
+  "qps": 246.48034568700837,
+  "peak_rss_bytes": 471629824,
+  "platform": "macOS-26.7.3-arm64-arm-64bit"
+}

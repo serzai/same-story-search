@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0d12">
+  <meta name="description" content="Опишите сюжет или выберите любимый фильм. SameStory найдёт похожие истории в разных жанрах.">
+  <title>SameStory — поиск фильмов по сюжету</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=rated-1">
+  <script type="module" src="app.js?v=rated-1"></script>
+</head>
+<body>
+  <img class="scene" src="assets/dusk.webp" width="2688" height="1080" alt="" fetchpriority="high">
+  <header>
+    <a class="brand" href="./" aria-label="SameStory, на главную">
+      <img src="assets/mark.svg" width="31" height="28" alt="">
+      <span class="count">112 125 фильмов</span>
+      <span class="wordmark" lang="en">Same<i>Story</i></span>
+    </a>
+    <button id="info" type="button" commandfor="about" command="show-modal" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.25"/>
+        <path d="M12 16v-5m0-3v.25"/>
+      </svg>
+      О проекте
+    </button>
+  </header>
+
+  <main>
+    <div class="intro">
+      <h1 class="wordmark" lang="en">Same<i>Story</i></h1>
+      <p>Поиск фильмов по сюжету</p>
+    </div>
+
+    <form id="search" role="search" autocomplete="off">
+      <div class="field">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="7.5"/>
+          <path d="m16 16 5 5"/>
+        </svg>
+        <input id="query" type="text" role="combobox" aria-label="Сюжет, название фильма или ID TMDB"
+               aria-expanded="false" aria-autocomplete="list" aria-controls="suggestions"
+               placeholder="Опишите сюжет, введите название фильма или ID"
+               required maxlength="2000" enterkeyhint="search">
+        <button id="sample" type="button" class="icon" title="Пример сюжета" aria-label="Пример сюжета">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="4" transform="rotate(-12 12 12)"/>
+            <path stroke-width="2.8" d="M7.4 9h.01M12 12h.01m4.59 3h.01"/>
+          </svg>
+        </button>
+        <button id="clear" class="icon" type="button" aria-label="Очистить запрос" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+        </button>
+        <button class="submit icon" type="submit" aria-label="Найти фильмы">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </button>
+        <ul id="suggestions" role="listbox" aria-label="Фильмы по названию" hidden></ul>
+      </div>
+
+      <div class="options">
+        <label class="picker">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 7h3m5 0h10M3 17h10m5 0h3"/>
+            <circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>
+          </svg>
+          <select id="mode" aria-label="Режим поиска">
+            <option value="final">Умный поиск</option>
+            <option value="dense">По смыслу · E5</option>
+            <option value="bm25">По словам · BM25</option>
+            <option value="hybrid">Гибридный · RRF</option>
+          </select>
+          <span id="mode-label" aria-hidden="true">Умный поиск</span>
+          <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="different" switch role="switch" aria-describedby="hint">
+          Другой жанр
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="recent" switch role="switch" aria-describedby="hint">
+          Поновее
+        </label>
+      </div>
+      <label id="genre-picker" hidden>
+        Показывать реже
+        <select id="genre" disabled>
+          <option value="">Выберите жанр</option>
+        </select>
+      </label>
+      <p id="hint" role="status"></p>
+      <button id="plot-only" type="submit" hidden>Искать эту фразу как сюжет</button>
+      <p id="error" role="alert"></p>
+    </form>
+    <noscript>Для поиска фильмов включите JavaScript в браузере.</noscript>
+
+    <section id="results" aria-labelledby="heading" hidden>
+      <div class="summary">
+        <h2 id="heading" aria-live="polite"></h2>
+        <p id="timing"></p>
+      </div>
+      <ol id="movies"></ol>
+      <p id="empty" hidden></p>
+    </section>
+  </main>
+
+  <template id="card">
+    <li>
+      <button class="card" type="button" aria-haspopup="dialog">
+        <span class="poster" aria-hidden="true"><span></span></span>
+        <strong></strong>
+        <span class="meta"></span>
+      </button>
+    </li>
+  </template>
+
+  <dialog id="details" aria-labelledby="title" closedby="any">
+    <form method="dialog">
+      <button class="icon" aria-label="Закрыть" autofocus>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+      </button>
+    </form>
+    <div class="grip" aria-hidden="true"></div>
+    <div class="details-body">
+      <div id="cover"></div>
+      <div>
+        <h2 id="title"></h2>
+        <p id="meta" class="meta"></p>
+        <p id="overview" lang="en" dir="auto"></p>
+        <a id="source" target="_blank" rel="noopener noreferrer"></a>
+        <button id="similar" type="button">Найти похожие</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="about" aria-labelledby="about-title" closedby="any">
+    <form method="dialog">
+      <button class="icon" aria-label="Закрыть" autofocus>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+      </button>
+    </form>
+    <div class="grip" aria-hidden="true"></div>
+    <h2 id="about-title">О проекте SameStory</h2>
+    <p>Введите название фильма или серии по-русски или по-английски. Чтобы найти похожее кино, выберите фильм из подсказок или напишите «как Звёздные войны».</p>
+    <p>В каталоге фильмы с рейтингом и хотя бы пятью голосами на TMDB. Для части фильмов мы добавили русские названия и подробности сюжета.</p>
+    <p>Умный поиск сравнивает сюжеты и уточняет порядок результатов. Включите «Другой жанр», чтобы фильмы того же жанра появлялись реже. Для поиска по описанию укажите жанр вручную.</p>
+    <p>Включите «Поновее», чтобы при близком совпадении сюжетов выше оказались более свежие фильмы. Классика тоже может попасть в десятку.</p>
+    <p>Для сравнения можно искать по смыслу (E5), по словам в англоязычных описаниях (BM25) или объединить эти два списка (RRF).</p>
+    <footer>
+      Учебный проект Deep Learning for Search. Данные и постеры предоставлены
+      <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">TMDB</a>.
+      <a href="https://www.kaggle.com/datasets/serzai/same-story-rated-movies" target="_blank" rel="noopener noreferrer">Источники описаний и названий</a>.
+      <span lang="en">This product uses the TMDB API but is not endorsed or certified by TMDB.</span>
+    </footer>
+  </dialog>
+</body>
+</html>

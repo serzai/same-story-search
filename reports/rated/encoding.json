@@ -1,0 +1,11 @@
+{
+  "model": "intfloat/multilingual-e5-base",
+  "revision": "d128750597153bb5987e10b1c3493a34e5a4502a",
+  "pooling": "masked mean + L2",
+  "dtype": "float32",
+  "device": "Tesla T4",
+  "torch": "2.11.0+cu130",
+  "seconds": 953.6664058859999,
+  "gpu_peak_bytes": 2797622272,
+  "manifest_sha256": "c23fbae8e2d69c129e05efe128d0d894d721245c3481924e8e3436facd3517ae"
+}

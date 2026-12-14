@@ -1,0 +1,13 @@
+{
+  "id": "serzai/same-story-rated-encoder",
+  "title": "Same Story Rated Encoder",
+  "code_file": "encode.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "serzai/same-story-rated-movies"
+  ]
+}

@@ -1,0 +1,10 @@
+# SameStory rated movies, snapshot 1
+
+Non-commercial search coursework. The terms of each source apply separately.
+
+* [TMDB data](https://www.kaggle.com/datasets/asaniczka/tmdb-movies-dataset-2023-930k-movies) by asaniczka, version 1120, ODC-By. Snapshot through 2026-12-13. Data provided by [TMDB](https://www.themoviedb.org/). This product uses the TMDB API but is not endorsed or certified by TMDB.
+* [MoviePlotEmbeddingsDataset](https://huggingface.co/datasets/NiklasAbraham/MoviePlotEmbeddingsDataset/tree/3300dbea0b3c5891c48eb7c468116c1062ccb8a9) by Ansel Cheung, Alessio Villa, Bartol Markovinović, Martín López de Ipiña and Niklas Abraham, CC BY-NC 4.0. English Wikipedia plot excerpts by Wikipedia contributors, origin wikipedia.
+* [CMU Movie Summary Corpus](https://www.cs.cmu.edu/~ark/personas/) by David Bamman, Brendan O’Connor and Noah Smith, ACL 2013, CC BY-SA. English Wikipedia summaries from 2012, origin cmu. Used only when a longer description was missing. The wikipedia_link column identifies the source page for each plot and provides access to its author history. Excerpts were shortened, whitespace normalized. [Wikipedia reuse terms](https://en.wikipedia.org/wiki/Wikipedia:Copyrights).
+* [Wikidata](https://www.wikidata.org/wiki/Wikidata:Licensing), CC0. P4947 identifies the film on TMDB. P646 links to Freebase for CMU. Russian labels, Russian aliases and series labels (P179) queried via QLever.
+
+Filtered the SameStory iteration-0 catalog to positive ratings with at least five votes. Rows are in ascending TMDB ID order. synopsis is the original short description. context holds up to 90 words of a longer plot. overview is the search document with available titles, synopsis and up to 55 extra plot words. Queries use the short synopsis alone. Keep keywords and genres out of the embedding text. Exclude the source ID. The 1,000 query movies and 9,124 positive pairs were regenerated using the original tag-overlap and genre-disjointness rule, max_df 224, rare_df 11 and seed 20260605. These are heuristic judgments. See manifest.json for hashes. Names are imperfect and Russian coverage is partial.
